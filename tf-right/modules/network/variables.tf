@@ -1,15 +1,15 @@
 variable "project_name" {
   description = "Project name for tagging"
-  type = string
+  type        = string
 }
 
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
-  type = string
+  type        = string
 }
 
 variable "subnet_count" {
   description = "Number of subnets to create"
-  type = number
-  default = 2
+  type        = number
 }
+    

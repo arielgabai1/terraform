@@ -1,38 +1,39 @@
 variable "aws_region" {
   description = "AWS Region"
-  type = string
-  default = "ap-south-1"
+  type        = string
 }
 
 variable "project_name" {
   description = "Project name"
-  type = string
-  default = "tf-right"
+  type        = string
 }
 
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
-  type = string
-  default = "10.0.0.0/16"
+  type        = string
 }
 
 variable "subnet_count" {
   description = "Number of subnets to create"
-  type = number
+  type        = number
 }
 
 variable "instance_count" {
   description = "Number of EC2 instances to create"
-  type = number
+  type        = number
 }
 
 variable "ami_id" {
   description = "AMI ID for EC2 instances"
-  type = string
+  type        = string
+}
+
+variable "instance_type" {
+  description = "Instance type for EC2"
+  type        = string
 }
 
 variable "app_port" {
   description = "Application port"
-  type = number
-  default = 3000
+  type        = number
 }

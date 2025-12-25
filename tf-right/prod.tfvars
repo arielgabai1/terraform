@@ -1,4 +1,2 @@
-subnet_count = 2
+project_name   = "tf-right-prod"
 instance_count = 2
-ami_id = "ami-02b8269d5e85954ef"
-project_name = "tf-right-prod"
