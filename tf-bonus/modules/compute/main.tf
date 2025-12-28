@@ -42,9 +42,24 @@ resource "aws_security_group" "ec2_sg" {
   }
 }
 
+data "aws_ami" "ubuntu" {
+  most_recent = true
+  owners      = ["099720109477"] # Canonical
+
+  filter {
+    name   = "name"
+    values = ["ubuntu/images/hvm-ssd/ubuntu-noble-24.04-amd64-server-*"]
+  }
+
+  filter {
+    name   = "virtualization-type"
+    values = ["hvm"]
+  }
+}
+
 resource "aws_launch_template" "this" {
   name_prefix   = "${var.project_name}-lt-"
-  image_id      = var.ami_id
+  image_id      = data.aws_ami.ubuntu.id
   instance_type = var.instance_type
   user_data = base64encode(<<-EOF
     #!/bin/bash

@@ -9,55 +9,16 @@ resource "aws_sns_topic_subscription" "email" {
   endpoint  = var.alarm_email
 }
 
-resource "aws_cloudwatch_metric_alarm" "high_cpu" {
-  alarm_name          = "${var.project_name}-high-cpu"
-  comparison_operator = "GreaterThanOrEqualToThreshold"
-  evaluation_periods  = 1
-  metric_name         = "CPUUtilization"
-  namespace           = "AWS/EC2"
-  period              = 60
-  statistic           = "Average"
-  threshold           = 70
-  alarm_description   = "This metric monitors ec2 cpu utilization"
-
-  dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.this.name
-  }
-
-  alarm_actions = [aws_autoscaling_policy.scale_out.arn, aws_sns_topic.alerts.arn]
-  ok_actions    = [aws_sns_topic.alerts.arn]
-}
-
-resource "aws_cloudwatch_metric_alarm" "low_cpu" {
-  alarm_name          = "${var.project_name}-low-cpu"
-  comparison_operator = "LessThanOrEqualToThreshold"
-  evaluation_periods  = 1
-  metric_name         = "CPUUtilization"
-  namespace           = "AWS/EC2"
-  period              = 60
-  statistic           = "Average"
-  threshold           = 30
-  alarm_description   = "Scale down if CPU is low"
-
-  dimensions = {
-    AutoScalingGroupName = aws_autoscaling_group.this.name
-  }
-
-  alarm_actions = [aws_autoscaling_policy.scale_in.arn]
-}
-
-resource "aws_autoscaling_policy" "scale_out" {
-  name                   = "${var.project_name}-scale-out"
-  scaling_adjustment     = 1
-  adjustment_type        = "ChangeInCapacity"
-  cooldown               = 300
+resource "aws_autoscaling_policy" "target_tracking" {
+  name                   = "${var.project_name}-target-tracking-policy"
+  policy_type            = "TargetTrackingScaling"
   autoscaling_group_name = aws_autoscaling_group.this.name
-}
 
-resource "aws_autoscaling_policy" "scale_in" {
-  name                   = "${var.project_name}-scale-in"
-  scaling_adjustment     = -1
-  adjustment_type        = "ChangeInCapacity"
-  cooldown               = 300
-  autoscaling_group_name = aws_autoscaling_group.this.name
+  target_tracking_configuration {
+    predefined_metric_specification {
+      predefined_metric_type = "ASGAverageCPUUtilization"
+    }
+
+    target_value = 50.0
+  }
 }
