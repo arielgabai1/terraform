@@ -1,14 +1,33 @@
-**/.terraform/*
+# Terraform state
 *.tfstate
 *.tfstate.*
+*.tfstate.backup
+
+# Terraform working directory
+**/.terraform/*
+.terraform.tfstate
+
+# Crash logs
 crash.log
 crash.*.log
+
+# Sensitive variable files
+*.tfvars
 *.tfvars.json
+
+# Override files (local dev overrides, not for version control)
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
-.terraformrc
-terraform.rc
+
+# Plan files
 *.tfplan
 **/plans/
+
+# CLI config files
+.terraformrc
+terraform.rc
+
+# macOS
+.DS_Store
